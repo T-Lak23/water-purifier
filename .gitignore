@@ -1,0 +1,6 @@
+node_modules/
+serviceAccount.json.json
+seed/serviceAccount.json.json
+.next/
+.expo/
+seed/images.js
