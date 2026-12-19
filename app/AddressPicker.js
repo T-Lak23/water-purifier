@@ -43,7 +43,13 @@
 // }
 
 import { useState, useRef, useEffect } from "react";
-import { View, Text, TextInput, Pressable } from "react-native";
+import {
+  View,
+  Text,
+  TextInput,
+  Pressable,
+  KeyboardAvoidingView,
+} from "react-native";
 import { WebView } from "react-native-webview";
 import * as Location from "expo-location";
 
@@ -213,7 +219,7 @@ export default function AddressPicker({ onDone, onCancel }) {
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <Text>Choose your delivery location</Text>
 
       {/* NEW: GPS location button */}
@@ -252,7 +258,9 @@ export default function AddressPicker({ onDone, onCancel }) {
         value={text}
         onChangeText={setText}
         placeholder="House no, street, city, PIN"
+        minHeight={60}
         multiline
+        placeholderTextColor="#6B8290"
         style={{
           backgroundColor: "#fff",
           padding: 12,
@@ -281,6 +289,6 @@ export default function AddressPicker({ onDone, onCancel }) {
       <Pressable onPress={onCancel} style={{ padding: 12 }}>
         <Text style={{ textAlign: "center" }}>Back to cart</Text>
       </Pressable>
-    </View>
+    </KeyboardAvoidingView>
   );
 }

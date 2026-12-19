@@ -24,5 +24,15 @@ export function notify(orderId, order) {
         },
       },
     ),
+    order.token &&
+      post(
+        "https://exp.host/--/api/v2/push/send",
+        {},
+        {
+          to: order.token,
+          title: "Order confirmed",
+          body: `Order ${orderId}, Rs ${order.total}`,
+        },
+      ),
   ]);
 }

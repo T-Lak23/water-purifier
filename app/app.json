@@ -11,6 +11,8 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.tilak.aqua",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -21,6 +23,12 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": ["expo-web-browser"]
+    "plugins": ["expo-web-browser", "expo-notifications"],
+    "extra": {
+      "eas": {
+        "projectId": "95d4df94-10c1-443b-bb32-6e33e15f0536"
+      }
+    },
+    "owner": "tggamerytcs-team"
   }
 }

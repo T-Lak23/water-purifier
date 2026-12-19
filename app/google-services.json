@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "280028175657",
+    "project_id": "assessment-fa2e2",
+    "storage_bucket": "assessment-fa2e2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:280028175657:android:56c62e5d4fc5b8989a6b38",
+        "android_client_info": {
+          "package_name": "com.tilak.aqua"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_lnRF3kLqHuDDMyMO-jX_AWGnHudTUhw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

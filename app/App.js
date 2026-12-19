@@ -31,6 +31,7 @@ import { auth, db } from "./firebase";
 import AddressPicker from "./AddressPicker";
 import Service from "./Service";
 import { WebView } from "react-native-webview";
+import { registerPush } from "./push";
 
 const fail = (e) => Alert.alert("Could not complete that", e.message);
 const Btn = ({ title, onPress }) => (
@@ -103,12 +104,14 @@ function Login() {
         placeholder="Email"
         autoCapitalize="none"
         onChangeText={setEmail}
+        placeholderTextColor="#6B8290"
       />
       <TextInput
         style={s.input}
         placeholder="Password"
         secureTextEntry
         onChangeText={setPass}
+        placeholderTextColor="#6B8290"
       />
       <Btn
         title="Log in"
@@ -131,6 +134,10 @@ function Shop({ user, dealer }) {
   const [pending, setPending] = useState(null);
   const [picking, setPicking] = useState(false);
   const [payUrl, setPayUrl] = useState(null);
+
+  useEffect(() => {
+    registerPush(user.uid).catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (orders.some((o) => o.id === pending)) {
@@ -295,6 +302,7 @@ const s = StyleSheet.create({
   h: { fontSize: 28, fontWeight: "700", color: "#0B4F6C", marginBottom: 16 },
   input: {
     backgroundColor: "#fff",
+    color: "#12313F",
     padding: 12,
     borderRadius: 8,
     marginBottom: 8,

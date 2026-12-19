@@ -21,14 +21,13 @@ export async function POST(req) {
     return Response.json({ error: "Unknown order" }, { status: 404 });
 
   // same id each time, so a repeated call cannot create a second order
-  await db
-    .doc(`orders/${orderId}`)
-    .set({
-      ...pending,
-      paymentId,
-      status: "placed",
-      createdAt: FieldValue.serverTimestamp(),
-    });
-  await notify(orderId, pending); // just above: return Response.json({ ok: true })
+  await db.doc(`orders/${orderId}`).set({
+    ...pending,
+    paymentId,
+    status: "placed",
+    createdAt: FieldValue.serverTimestamp(),
+  });
+  const token = (await db.doc(`users/${pending.uid}`).get()).data()?.pushToken;
+  await notify(orderId, { ...pending, token }); // just above: return Response.json({ ok: true })
   return Response.json({ ok: true });
 }
